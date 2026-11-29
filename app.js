@@ -738,18 +738,6 @@ function boot() {
   startNetwork();
   startPresence();
   setInterval(renderPeople, 5000);
-
-  // 다른 탭/창에서 온 변경도 즉시 반영
-  window.addEventListener('storage', (e) => {
-    if (e.key === cacheKey() && e.newValue) {
-      try {
-        const data = JSON.parse(e.newValue);
-        let n = 0;
-        for (const ev of data.events || []) if (ingest(ev, true)) n++;
-        if (n) render();
-      } catch (_) { /* 무시 */ }
-    }
-  });
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
