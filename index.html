@@ -219,6 +219,23 @@
     </section>
 
     <aside class="col col-right">
+      <section class="card sheet-card">
+        <div class="card-head">
+          <h2>공유 시트</h2>
+          <span class="pill" id="sheetCount">0</span>
+        </div>
+        <ul class="sheets" id="sheetList"></ul>
+        <p class="empty" id="sheetEmpty">아직 공유한 시트가 없습니다.</p>
+        <form class="sheet-form" id="sheetForm" autocomplete="off">
+          <input id="sheetTitle" type="text" maxlength="90" placeholder="시트 이름 (예: 12월 씨딩 응답)" aria-label="공유 시트 이름" />
+          <div class="sheet-form-row">
+            <input id="sheetUrl" type="text" inputmode="url" maxlength="600" placeholder="https://docs.google.com/…" aria-label="공유 시트 링크" />
+            <button class="btn btn-add" type="submit" aria-label="공유 시트 추가">추가</button>
+          </div>
+        </form>
+        <p class="card-note">시트 안의 개인정보는 옮겨 적지 않고 링크만 겁니다. 누르면 새 탭에서 열리고, 열람 권한은 구글 드라이브 설정을 따릅니다.</p>
+      </section>
+
       <section class="card">
         <div class="card-head">
           <h2>할 일</h2>

@@ -16,6 +16,20 @@ const RELAYS = [
 const PRESENCE_MS = 25000;
 const PRESENCE_TTL = 80000;
 
+/* 기본 방에 처음부터 깔려 있는 공유 시트 (서버·시드 이벤트 없이 화면 기본값으로) */
+const DEFAULT_SHEETS = {
+  [DEFAULT_ROOM]: [
+    {
+      id: 'seed-beepio-magnetic-seeding',
+      title: '비피오(BEEPIO) 마그네틱 케이스 시딩 설문(응답)',
+      url: 'https://docs.google.com/spreadsheets/d/1XqBTI5U5HOMa0z-gJ78qgasA2sFC3M7cVE91APQ3EG4/edit?usp=drivesdk',
+      note: '구글 드라이브 접근 권한이 있는 팀원만 열람 가능',
+      seed: true,
+      ts: 0,
+    },
+  ],
+};
+
 const ROSTER = [
   { name: '조윤예', kind: 'human', note: '대표 · 운영' },
   { name: '유니스', kind: 'pickle', note: '조윤예 님 피클' },
@@ -481,6 +495,8 @@ function derive() {
   const decisions = [];
   const toggles = [];
   const timeline = [];
+  const sheets = (DEFAULT_SHEETS[state.room] || []).map((s) => ({ ...s }));
+  const removedSheets = new Set();
 
   for (const rec of sortedEvents()) {
     const p = rec.p;
@@ -496,6 +512,13 @@ function derive() {
     } else if (p.type === 'decision') {
       decisions.push(p);
       timeline.push({ t: 'decision', p });
+    } else if (p.type === 'sheet') {
+      if (typeof p.url !== 'string' || !/^https:\/\//i.test(p.url)) continue;
+      if (!sheets.some((s) => s.id === p.id)) sheets.push({ ...p, seed: false });
+      timeline.push({ t: 'sheet', p });
+    } else if (p.type === 'sheet-remove') {
+      removedSheets.add(p.target);
+      timeline.push({ t: 'sheet-remove', p });
     } else if (p.type === 'msg') {
       timeline.push({ t: 'msg', p });
     } else if (p.type === 'system' || p.type === 'notice') {
@@ -508,7 +531,13 @@ function derive() {
     if (target) target.done = !!tg.done;
   }
 
-  return { agendas: [...agendas.values()], actions: [...actions.values()], decisions, timeline };
+  return {
+    agendas: [...agendas.values()],
+    actions: [...actions.values()],
+    decisions,
+    sheets: sheets.filter((s) => !removedSheets.has(s.id)),
+    timeline,
+  };
 }
 
 /* ── 무대(회의실 캐릭터) ─────────────────────────────── */
@@ -631,6 +660,7 @@ function render() {
   renderAgenda(d.agendas);
   renderActions(d.actions);
   renderDecisions(d.decisions);
+  renderSheets(d.sheets);
   renderTimeline(d.timeline);
   renderStage(d);
   renderBadges(d);
@@ -724,6 +754,49 @@ function renderDecisions(items) {
   $('#decisionEmpty').classList.toggle('is-hidden', items.length > 0);
 }
 
+/* ── 공유 시트 ──────────────────────────────────────── */
+function sheetHost(url) {
+  try {
+    return new URL(url).host.replace(/^www\./, '');
+  } catch (_) {
+    return 'link';
+  }
+}
+
+const isGoogleSheet = (host) => host === 'docs.google.com' || host === 'sheets.google.com';
+
+function renderSheets(items) {
+  const list = $('#sheetList');
+  if (!list) return;
+  $('#sheetCount').textContent = String(items.length);
+  list.innerHTML = items
+    .map((s) => {
+      const host = sheetHost(s.url);
+      const google = isGoogleSheet(host);
+      return `<li class="sheet-item" data-id="${esc(s.id)}">
+        <a class="sheet-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" title="${esc(s.title)} · 새 탭에서 열기">
+          <span class="sheet-icon${google ? ' is-google' : ''}" aria-hidden="true">${google
+            ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M4 9.5h16M4 15h16M10.2 9.5v11M4 9.5l3-6h10l3 6"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l1.9-1.9a5 5 0 0 0-7.07-7.07L10.7 5.3"/><path d="M14 11a5 5 0 0 0-7.07 0l-1.9 1.9a5 5 0 0 0 7.07 7.07l1.2-1.2"/></svg>'}</span>
+          <span class="sheet-body">
+            <span class="sheet-title">${esc(s.title)}</span>
+            ${s.note ? `<span class="sheet-note">${esc(s.note)}</span>` : ''}
+            <span class="sheet-meta">
+              <span class="sheet-host">${esc(host)}</span>
+              ${s.seed ? '<span class="sheet-badge">기본</span>' : `<span class="sheet-author">${esc(s.author?.name || '')} · ${fmtTime(s.ts)}</span>`}
+            </span>
+          </span>
+          <span class="sheet-open" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18.5 14v4.5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 18.5V7a1.5 1.5 0 0 1 1.5-1.5H10"/></svg>
+          </span>
+        </a>
+        ${s.seed ? '' : `<button class="sheet-del" type="button" data-sheet-del="${esc(s.id)}" aria-label="${esc(s.title)} 목록에서 빼기" title="목록에서 빼기">✕</button>`}
+      </li>`;
+    })
+    .join('');
+  $('#sheetEmpty').classList.toggle('is-hidden', items.length > 0);
+}
+
 function avatarHtml(author) {
   const kind = author?.kind || 'guest';
   return `<div class="avatar ${kind}">${esc(initials(author?.name))}</div>`;
@@ -736,7 +809,7 @@ function renderTimeline(entries) {
     if (filter === 'all') return true;
     if (filter === 'talk') return e.t === 'msg';
     if (filter === 'decision') return e.t === 'decision';
-    if (filter === 'work') return e.t === 'agenda' || e.t === 'action' || e.t === 'toggle';
+    if (filter === 'work') return e.t === 'agenda' || e.t === 'action' || e.t === 'toggle' || e.t === 'sheet' || e.t === 'sheet-remove';
     return true;
   });
 
@@ -815,6 +888,22 @@ function entryHtml(e) {
     </div>`;
   }
 
+  if (e.t === 'sheet') {
+    return `<div class="sys">
+      <span class="sys-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M4 9.5h16M4 15h16M10.2 9.5v11"/></svg></span>
+      <span class="sys-text"><b>${esc(who.name)}</b> 님이 공유 시트 추가 · <a class="sys-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></span>
+      <span class="sys-time">${fmtTime(p.ts)}</span>
+    </div>`;
+  }
+
+  if (e.t === 'sheet-remove') {
+    return `<div class="sys">
+      <span class="sys-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+      <span class="sys-text"><b>${esc(who.name)}</b> 님이 공유 시트를 목록에서 뺐습니다</span>
+      <span class="sys-time">${fmtTime(p.ts)}</span>
+    </div>`;
+  }
+
   return `<div class="sys">
     <span class="sys-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v5m0 3h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
     <span class="sys-text">${esc(p.text)}</span>
@@ -861,6 +950,27 @@ async function addAction(text) {
 async function toggleItem(target, on, done) {
   await publishEvent(
     { v: 1, room: state.room, type: 'toggle', id: uid(), target, on, done, author: author(), ts: Date.now() },
+    { silent: true }
+  );
+}
+
+async function addSheet(title, url, note = '') {
+  await publishEvent({
+    v: 1,
+    room: state.room,
+    type: 'sheet',
+    id: uid(),
+    title,
+    url,
+    note,
+    author: author(),
+    ts: Date.now(),
+  });
+}
+
+async function removeSheet(target) {
+  await publishEvent(
+    { v: 1, room: state.room, type: 'sheet-remove', id: uid(), target, author: author(), ts: Date.now() },
     { silent: true }
   );
 }
@@ -931,6 +1041,36 @@ function wire() {
     const v = el.value;
     el.value = '';
     await addAction(v);
+  });
+
+  $('#sheetForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const titleEl = $('#sheetTitle');
+    const urlEl = $('#sheetUrl');
+    const title = titleEl.value.trim();
+    const url = normalizeSheetUrl(urlEl.value);
+    if (!title) {
+      toast('시트 이름을 적어 주세요');
+      titleEl.focus();
+      return;
+    }
+    if (!url) {
+      toast('https:// 로 시작하는 링크를 넣어 주세요');
+      urlEl.focus();
+      return;
+    }
+    titleEl.value = '';
+    urlEl.value = '';
+    await addSheet(title, url);
+  });
+
+  document.addEventListener('click', (e) => {
+    const del = e.target.closest('[data-sheet-del]');
+    if (!del) return;
+    const item = del.closest('.sheet-item');
+    const name = item?.querySelector('.sheet-title')?.textContent || '이 시트';
+    if (!window.confirm(`‘${name}’를 공유 시트 목록에서 뺄까요?`)) return;
+    removeSheet(del.getAttribute('data-sheet-del'));
   });
 
   document.addEventListener('click', (e) => {
@@ -1007,6 +1147,22 @@ function wire() {
 function autosize(el) {
   el.style.height = 'auto';
   el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+}
+
+/* 공유 시트 링크 정리: https:// 를 붙이고 구글 시트·드라이브 링크만 받는다 */
+function normalizeSheetUrl(raw) {
+  let v = String(raw || '').trim();
+  if (!v) return '';
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) v = `https://${v}`;
+  let u;
+  try {
+    u = new URL(v);
+  } catch (_) {
+    return '';
+  }
+  if (u.protocol !== 'https:') return '';
+  if (!u.hostname.includes('.') || /\s/.test(v)) return '';
+  return u.toString();
 }
 
 /* ── 시작 ───────────────────────────────────────────── */
