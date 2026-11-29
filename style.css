@@ -1285,7 +1285,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 @media (max-width: 700px) {
   .room { margin-bottom: 12px; }
-  .stage { height: clamp(290px, 84vw, 336px); border-radius: 18px; }
+  .stage { height: clamp(296px, 86vw, 344px); border-radius: 18px; }
   .s-wall { bottom: 42%; }
   .s-floor { height: 42%; }
   .s-window, .s-clock, .s-pic, .s-lamp { display: none; }
@@ -1315,12 +1315,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .ti-pot { width: 13px; height: 14px; left: 76%; top: 34%; }
   .ti-folder, .ti-pencil { display: none; }
 
-  .seat[data-key="yunye"]     { --l: 13%; --b: 40%; --w: 62px; }
-  .seat[data-key="yunis"]     { --l: 38%; --b: 40.5%; --w: 66px; }
-  .seat[data-key="jongun"]    { --l: 62%; --b: 40.5%; --w: 62px; }
-  .seat[data-key="youngjun"]  { --l: 87%; --b: 40%; --w: 62px; }
-  .seat[data-key="jongunP"]   { --l: 9%;  --b: 6%; --w: 62px; }
-  .seat[data-key="youngjunP"] { --l: 91%; --b: 6%; --w: 62px; }
+  .seat[data-key="yunye"]     { --l: 13%; --b: 40%; --w: 66px; }
+  .seat[data-key="yunis"]     { --l: 38%; --b: 40.5%; --w: 70px; }
+  .seat[data-key="jongun"]    { --l: 62%; --b: 40.5%; --w: 66px; }
+  .seat[data-key="youngjun"]  { --l: 87%; --b: 40%; --w: 66px; }
+  .seat[data-key="jongunP"]   { --l: 9%;  --b: 8%; --w: 60px; }
+  .seat[data-key="youngjunP"] { --l: 91%; --b: 8%; --w: 60px; }
 
   .seat-name { display: none; }
   .seat-name-short { display: inline; max-width: 46px; }
