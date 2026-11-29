@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>비피오 합동 비서실</title>
+<meta name="description" content="비피오 팀과 피클이 함께 쓰는 실시간 회의실 — 안건, 할 일, 결정사항을 한 화면에서." />
+<meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b5bdb'/%3E%3Cpath d='M18 26h28M18 34h20' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 18V7a2 2 0 0 1 2-2h9l5 5v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/>
+          <path d="M8 11h6M8 15h4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>비피오 합동 비서실</h1>
+        <p>팀과 피클이 함께 쓰는 실시간 회의실</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="live-badge" id="liveBadge" data-state="connecting" type="button" aria-haspopup="dialog">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="liveText">연결 중…</span>
+      </button>
+      <button class="btn btn-ghost" id="copyLink" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.07 0l1.9-1.9a5 5 0 0 0-7.07-7.07L10.7 5.3"/><path d="M14 11a5 5 0 0 0-7.07 0l-1.9 1.9a5 5 0 0 0 7.07 7.07l1.2-1.2"/>
+        </svg>
+        <span>회의실 링크 복사</span>
+      </button>
+      <button class="room-chip" id="roomChip" type="button" title="회의실 코드 바꾸기">
+        <span class="room-chip-label">회의실</span>
+        <code id="roomLabel">…</code>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <aside class="col col-left">
+      <section class="card">
+        <div class="card-head">
+          <h2>참여자</h2>
+          <span class="pill" id="onlinePill">—</span>
+        </div>
+        <ul class="people" id="peopleList"></ul>
+        <p class="card-note">회의실 코드를 아는 사람은 누구나 들어올 수 있고, 이름·역할은 입력바에서 고릅니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>안건</h2>
+          <span class="pill" id="agendaCount">0</span>
+        </div>
+        <ul class="list" id="agendaList"></ul>
+        <p class="empty" id="agendaEmpty">아직 안건이 없습니다.</p>
+        <form class="inline-form" id="agendaForm" autocomplete="off">
+          <input id="agendaInput" type="text" maxlength="140" placeholder="안건 추가 (예: 12월 광고 예산 확정)" aria-label="안건 입력" />
+          <button class="btn btn-add" type="submit" aria-label="안건 추가">추가</button>
+        </form>
+      </section>
+    </aside>
+
+    <section class="col col-main">
+      <section class="card timeline-card">
+        <div class="card-head timeline-head">
+          <h2>회의 타임라인</h2>
+          <div class="filters" id="filters" role="tablist" aria-label="타임라인 필터">
+            <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">전체</button>
+            <button class="chip" data-filter="talk" role="tab" aria-selected="false">발언</button>
+            <button class="chip" data-filter="decision" role="tab" aria-selected="false">결정</button>
+            <button class="chip" data-filter="work" role="tab" aria-selected="false">안건·할 일</button>
+          </div>
+        </div>
+
+        <div class="timeline" id="timeline" aria-live="polite"></div>
+        <div class="timeline-empty" id="timelineEmpty">
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>
+            </svg>
+          </div>
+          <p>아직 대화가 없습니다. 첫 메시지를 남겨 보세요.</p>
+        </div>
+
+        <div class="composer" id="composer">
+          <div class="composer-top">
+            <label class="role-picker">
+              <span class="role-picker-label">보내는 사람</span>
+              <select id="roleSelect" aria-label="보내는 사람 선택">
+                <optgroup label="사람">
+                  <option value="human|조윤예|대표 · 운영">조윤예</option>
+                  <option value="human|박종운|">박종운</option>
+                  <option value="human|여영준|">여영준</option>
+                </optgroup>
+                <optgroup label="피클">
+                  <option value="pickle|유니스|조윤예 님 피클">유니스 (조윤예 님 피클)</option>
+                  <option value="pickle|박종운 님 피클|">박종운 님 피클</option>
+                  <option value="pickle|여영준 님 피클|">여영준 님 피클</option>
+                </optgroup>
+                <optgroup label="게스트">
+                  <option value="guest|게스트|">게스트</option>
+                </optgroup>
+              </select>
+            </label>
+            <button class="toggle-decision" id="decisionToggle" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+              결정으로 남기기
+            </button>
+          </div>
+          <form class="composer-form" id="msgForm" autocomplete="off">
+            <textarea id="msgInput" rows="1" placeholder="메시지를 입력하세요 · Enter 전송 / Shift+Enter 줄바꿈" aria-label="메시지 입력"></textarea>
+            <button class="btn btn-primary" id="sendBtn" type="submit" aria-label="보내기">
+              <span>보내기</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 12 14-7-7 14-2-5-5-2Z"/></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <aside class="col col-right">
+      <section class="card">
+        <div class="card-head">
+          <h2>할 일</h2>
+          <span class="pill" id="actionCount">0</span>
+        </div>
+        <ul class="list actions" id="actionList"></ul>
+        <p class="empty" id="actionEmpty">아직 할 일이 없습니다.</p>
+        <form class="inline-form" id="actionForm" autocomplete="off">
+          <input id="actionInput" type="text" maxlength="140" placeholder="할 일 추가 (예: 팝업 시트지 발주 확인)" aria-label="할 일 입력" />
+          <button class="btn btn-add" type="submit" aria-label="할 일 추가">추가</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>결정사항</h2>
+          <span class="pill" id="decisionCount">0</span>
+        </div>
+        <ul class="list decisions" id="decisionList"></ul>
+        <p class="empty" id="decisionEmpty">결정으로 남긴 메시지가 여기에 쌓입니다.</p>
+      </section>
+    </aside>
+
+  </main>
+
+  <footer class="footer">
+    <span>실시간 동기화 · Nostr 공개 릴레이</span>
+    <span class="footer-dot">·</span>
+    <span>메시지는 이 브라우저 캐시에도 백업됩니다</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="modal" id="relayDialog">
+  <form method="dialog">
+    <div class="modal-head">
+      <h3>릴레이 연결 상태</h3>
+      <button class="icon-btn" value="close" aria-label="닫기">✕</button>
+    </div>
+    <ul class="relay-list" id="relayList"></ul>
+    <p class="modal-note">Nostr 공개 릴레이 5곳에 동시에 기록합니다. 한 곳이 느려도 나머지로 동기화됩니다.</p>
+  </form>
+</dialog>
+
+<dialog class="modal" id="roomDialog">
+  <form method="dialog" id="roomForm">
+    <div class="modal-head">
+      <h3>회의실 코드</h3>
+      <button class="icon-btn" value="close" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-note">같은 코드를 쓰는 사람·피클끼리 같은 회의실에 모입니다. 새 코드로 열면 빈 회의실이 시작됩니다.</p>
+    <input id="roomInput" type="text" maxlength="64" placeholder="예: beepio-secretariat-20261129" />
+    <div class="modal-actions">
+      <button class="btn btn-ghost" value="close" type="button" data-close>취소</button>
+      <button class="btn btn-primary" value="go" id="roomGo" type="button">이 회의실 열기</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
