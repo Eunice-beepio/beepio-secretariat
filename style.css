@@ -1284,7 +1284,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 @media (max-width: 700px) {
   .room { margin-bottom: 12px; }
-  .stage { height: clamp(300px, 88vw, 350px); border-radius: 18px; }
+  .stage { height: clamp(288px, 82vw, 330px); border-radius: 18px; }
   .s-wall { bottom: 42%; }
   .s-floor { height: 42%; }
   .s-window, .s-clock, .s-pic, .s-lamp { display: none; }
@@ -1334,9 +1334,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .seat[data-key="youngjun"] .bubble::after,
   .seat[data-key="youngjunP"] .bubble::after { left: auto; right: 26px; }
 
-  .seat-plate { font-size: 9px; padding: 1px 6px 1px 4px; gap: 3px; }
-  .seat-name { max-width: 52px; }
+  .seat-plate { font-size: 8.5px; padding: 1px 6px 1px 4px; gap: 3px; }
+  .seat-name { max-width: 78px; }
   .seat-chip { font-size: 7.5px; line-height: 12px; }
+  .seat-chip.human { display: none; }
+  .seat-writing { font-size: 0; }
+  .seat-writing::before { content: "✎"; font-size: 9px; }
   .seat[data-key="jongunP"] .seat-plate { left: 0; transform: none; }
   .seat[data-key="youngjunP"] .seat-plate { left: auto; right: 0; transform: none; }
   .stage-hint { font-size: 10.5px; gap: 5px; margin-top: 7px; }
