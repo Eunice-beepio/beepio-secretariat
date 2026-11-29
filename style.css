@@ -934,9 +934,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 10.5%;
-  width: 58%;
-  height: 21.5%;
+  bottom: 12.5%;
+  width: 56%;
+  height: 17.5%;
 }
 .s-table::after {
   content: "";
@@ -951,7 +951,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: linear-gradient(180deg, #c9b393 0%, #bda382 100%);
+  background: linear-gradient(180deg, #ccb696 0%, #c0a686 100%);
   box-shadow: 0 16px 26px -16px rgba(90, 60, 30, .6);
 }
 .s-table-top::before {
