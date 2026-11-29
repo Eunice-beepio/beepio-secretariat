@@ -968,7 +968,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 /* 테이블 위 소품 */
 .ti { position: absolute; display: block; }
 .ti-laptop {
-  left: 22%; top: 40%;
+  left: 30%; top: 40%;
   width: 62px; height: 21px;
   border-radius: 4px;
   background: linear-gradient(180deg, #5b6478, #444c5e);
@@ -985,10 +985,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   background: #fff;
   box-shadow: 0 2px 5px -3px rgba(80, 60, 30, .55);
 }
-.ti-paper.p1 { left: 40%; top: 34%; transform: rotate(6deg); }
-.ti-paper.p2 { left: 43%; top: 30%; transform: rotate(-5deg); }
+.ti-paper.p1 { left: 46%; top: 34%; transform: rotate(6deg); }
+.ti-paper.p2 { left: 49%; top: 30%; transform: rotate(-5deg); }
 .ti-mug {
-  left: 55%; top: 58%;
+  left: 60%; top: 58%;
   width: 17px; height: 17px;
   border-radius: 50%;
   background: radial-gradient(circle at 40% 35%, #fff, #e9ded2);
@@ -1235,13 +1235,13 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 }
 .stage-hint-sep { opacity: .55; }
 
-/* 좌석 배치 (데스크톱) */
-.seat[data-key="yunye"]      { --l: 23%; --b: 35.5%; --w: clamp(94px, 8.3vw, 124px);  --d: 0s; }
-.seat[data-key="yunis"]      { --l: 50%; --b: 36%;   --w: clamp(98px, 8.7vw, 130px);  --d: -.9s; }
-.seat[data-key="jongun"]     { --l: 77%; --b: 35.5%; --w: clamp(94px, 8.3vw, 124px);  --d: -1.8s; }
-.seat[data-key="jongunP"]    { --l: 9%;  --b: 21%;   --w: clamp(98px, 8.6vw, 128px);  --d: -2.7s; }
-.seat[data-key="youngjunP"]  { --l: 91%; --b: 21%;   --w: clamp(98px, 8.6vw, 128px);  --d: -3.6s; }
-.seat[data-key="youngjun"]   { --l: 50%; --b: 4%;    --w: clamp(96px, 8.2vw, 118px); --d: -4.5s; }
+/* 좌석 배치 (데스크톱): 회의 테이블 뒤 4석 + 양 끝 2석 */
+.seat[data-key="yunye"]      { --l: 16%; --b: 35%;   --w: clamp(90px, 7.9vw, 116px); --d: 0s; }
+.seat[data-key="yunis"]      { --l: 38%; --b: 36%;   --w: clamp(96px, 8.4vw, 124px); --d: -.9s; }
+.seat[data-key="jongun"]     { --l: 62%; --b: 36%;   --w: clamp(90px, 7.9vw, 116px); --d: -1.8s; }
+.seat[data-key="youngjun"]   { --l: 84%; --b: 35%;   --w: clamp(90px, 7.9vw, 116px); --d: -2.7s; }
+.seat[data-key="jongunP"]    { --l: 6%;  --b: 20%;   --w: clamp(94px, 8.2vw, 120px); --d: -3.6s; }
+.seat[data-key="youngjunP"]  { --l: 94%; --b: 20%;   --w: clamp(94px, 8.2vw, 120px); --d: -4.5s; }
 
 /* ── 반응형 ───────────────────────────────────────── */
 @media (max-width: 1180px) {
@@ -1307,12 +1307,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .ti-pot { width: 15px; height: 17px; left: 73%; }
   .ti-folder, .ti-pencil { display: none; }
 
-  .seat[data-key="yunye"]     { --l: 21%; --b: 33%; --w: 78px; }
-  .seat[data-key="yunis"]     { --l: 50%; --b: 33.5%; --w: 84px; }
-  .seat[data-key="jongun"]    { --l: 79%; --b: 33%; --w: 78px; }
-  .seat[data-key="jongunP"]   { --l: 11%; --b: 18%; --w: 78px; }
-  .seat[data-key="youngjunP"] { --l: 89%; --b: 18%; --w: 78px; }
-  .seat[data-key="youngjun"]  { --l: 50%; --b: 2%;  --w: 88px; }
+  .seat[data-key="yunye"]     { --l: 14%; --b: 33%; --w: 70px; }
+  .seat[data-key="yunis"]     { --l: 38%; --b: 33.5%; --w: 76px; }
+  .seat[data-key="jongun"]    { --l: 62%; --b: 33.5%; --w: 70px; }
+  .seat[data-key="youngjun"]  { --l: 86%; --b: 33%; --w: 70px; }
+  .seat[data-key="jongunP"]   { --l: 7%;  --b: 17%; --w: 76px; }
+  .seat[data-key="youngjunP"] { --l: 93%; --b: 17%; --w: 76px; }
 
   .bubble-wrap { width: 146px; bottom: calc(100% - 2px); }
   .bubble { padding: 6px 9px 7px; border-radius: 12px; }

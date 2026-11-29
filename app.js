@@ -219,12 +219,12 @@ const SEATS = [
     key: 'jongun', name: '박종운', kind: 'human', chip: '사람',
     art: () => humanArt({ id: 'b', hair: '#2b2a30', shirt: ['#d7dfee', '#b9c7e0'], style: 'crop' }),
   },
-  { key: 'jongunP', name: '박종운 님 피클', kind: 'pickle', chip: 'ㅍ', art: picklePi },
-  { key: 'youngjunP', name: '여영준 님 피클', kind: 'pickle', chip: 'ㅁ', art: pickleMieum },
   {
     key: 'youngjun', name: '여영준', kind: 'human', chip: '사람',
     art: () => humanArt({ id: 'c', hair: '#5a463a', shirt: ['#eee2da', '#dcc8bd'], style: 'swept' }),
   },
+  { key: 'jongunP', name: '박종운 님 피클', kind: 'pickle', chip: 'ㅍ', art: picklePi },
+  { key: 'youngjunP', name: '여영준 님 피클', kind: 'pickle', chip: 'ㅁ', art: pickleMieum },
 ];
 
 const RECENT_MS = 12 * 60 * 1000;
