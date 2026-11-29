@@ -67,6 +67,171 @@ const initials = (name) => {
 
 const kindLabel = (kind) => ({ human: '사람', pickle: '피클', guest: '게스트', system: '공지' }[kind] || '참여자');
 
+/* ── 캐릭터 아트 (2D 일러스트) ───────────────────────── */
+const svgWrap = (inner, vb = '0 0 120 132') =>
+  `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">${inner}</svg>`;
+
+function pickleIeung() {
+  return svgWrap(`
+    <defs>
+      <radialGradient id="pkI" cx="34%" cy="26%" r="82%">
+        <stop offset="0" stop-color="#f1e8ff"/>
+        <stop offset="46%" stop-color="#cab1fd"/>
+        <stop offset="100%" stop-color="#a385f2"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="60" cy="126" rx="31" ry="5.5" fill="#3a2a63" opacity=".16"/>
+    <ellipse cx="45" cy="119" rx="11" ry="6" fill="#b79bfb"/>
+    <ellipse cx="75" cy="119" rx="11" ry="6" fill="#b79bfb"/>
+    <ellipse cx="17" cy="86" rx="8.5" ry="11.5" fill="#bc9ffb" transform="rotate(-14 17 86)"/>
+    <ellipse cx="103" cy="86" rx="8.5" ry="11.5" fill="#bc9ffb" transform="rotate(14 103 86)"/>
+    <path d="M60 24c-2-9 2-15 9-17-1 8-4 14-9 17z" fill="#8ecf9b"/>
+    <path d="M60 24c2-9-2-15-9-17 1 8 4 14 9 17z" fill="#a9ddb3"/>
+    <path d="M60 27v-6" stroke="#8ecf9b" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="60" cy="70" r="43" fill="url(#pkI)"/>
+    <circle cx="60" cy="70" r="43" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+    <circle cx="60" cy="70" r="30" fill="none" stroke="#f8f3ff" stroke-opacity=".5" stroke-width="6"/>
+    <ellipse cx="44" cy="45" rx="13" ry="7.5" fill="#fff" opacity=".42" transform="rotate(-28 44 45)"/>
+    <ellipse cx="35" cy="82" rx="7" ry="4.4" fill="#ff9ec8" opacity=".5"/>
+    <ellipse cx="85" cy="82" rx="7" ry="4.4" fill="#ff9ec8" opacity=".5"/>
+    <g class="eyes">
+      <ellipse cx="47" cy="70" rx="4.8" ry="5.8" fill="#3d2b66"/>
+      <ellipse cx="73" cy="70" rx="4.8" ry="5.8" fill="#3d2b66"/>
+      <circle cx="45.2" cy="67.8" r="1.7" fill="#fff"/>
+      <circle cx="71.2" cy="67.8" r="1.7" fill="#fff"/>
+    </g>
+    <path d="M53.5 83q6.5 5.5 13 0" fill="none" stroke="#3d2b66" stroke-width="3" stroke-linecap="round"/>
+  `);
+}
+
+function picklePi() {
+  return svgWrap(`
+    <defs>
+      <linearGradient id="pkP" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d3f7ec"/>
+        <stop offset="55%" stop-color="#9be3d2"/>
+        <stop offset="100%" stop-color="#6fcdb9"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="60" cy="126" rx="31" ry="5.5" fill="#1e5a4e" opacity=".16"/>
+    <path d="M60 28c-2-9 2-15 9-17-1 8-4 14-9 17z" fill="#8ecf9b"/>
+    <path d="M60 28c2-9-2-15-9-17 1 8 4 14 9 17z" fill="#a9ddb3"/>
+    <path d="M60 31v-6" stroke="#8ecf9b" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="35" y="62" width="18" height="52" rx="9" fill="url(#pkP)"/>
+    <rect x="67" y="62" width="18" height="52" rx="9" fill="url(#pkP)"/>
+    <ellipse cx="44" cy="115" rx="11" ry="5.5" fill="#7ad3bf"/>
+    <ellipse cx="76" cy="115" rx="11" ry="5.5" fill="#7ad3bf"/>
+    <circle cx="26" cy="86" r="8" fill="#a7e8d9"/>
+    <circle cx="94" cy="86" r="8" fill="#a7e8d9"/>
+    <rect x="22" y="36" width="76" height="38" rx="19" fill="url(#pkP)"/>
+    <rect x="22" y="36" width="76" height="38" rx="19" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+    <ellipse cx="44" cy="42" rx="16" ry="5.5" fill="#fff" opacity=".34"/>
+    <ellipse cx="34" cy="62" rx="6" ry="4" fill="#ffb3a7" opacity=".5"/>
+    <ellipse cx="86" cy="62" rx="6" ry="4" fill="#ffb3a7" opacity=".5"/>
+    <g class="eyes">
+      <ellipse cx="48" cy="53" rx="4.6" ry="5.6" fill="#1d5348"/>
+      <ellipse cx="72" cy="53" rx="4.6" ry="5.6" fill="#1d5348"/>
+      <circle cx="46.2" cy="50.8" r="1.6" fill="#fff"/>
+      <circle cx="70.2" cy="50.8" r="1.6" fill="#fff"/>
+    </g>
+    <path d="M55 63.5q5 4.4 10 0" fill="none" stroke="#1d5348" stroke-width="2.8" stroke-linecap="round"/>
+  `);
+}
+
+function pickleMieum() {
+  return svgWrap(`
+    <defs>
+      <linearGradient id="pkM" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffeacb"/>
+        <stop offset="56%" stop-color="#fccb92"/>
+        <stop offset="100%" stop-color="#f0b073"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="60" cy="126" rx="30" ry="5.5" fill="#7a4a1e" opacity=".16"/>
+    <ellipse cx="46" cy="118" rx="11" ry="6" fill="#f5bd85"/>
+    <ellipse cx="74" cy="118" rx="11" ry="6" fill="#f5bd85"/>
+    <ellipse cx="19" cy="84" rx="8.5" ry="11" fill="#f7c38d" transform="rotate(-12 19 84)"/>
+    <ellipse cx="101" cy="84" rx="8.5" ry="11" fill="#f7c38d" transform="rotate(12 101 84)"/>
+    <path d="M60 28c-2-9 2-15 9-17-1 8-4 14-9 17z" fill="#8ecf9b"/>
+    <path d="M60 28c2-9-2-15-9-17 1 8 4 14 9 17z" fill="#a9ddb3"/>
+    <path d="M60 31v-6" stroke="#8ecf9b" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="21" y="34" width="78" height="84" rx="27" fill="url(#pkM)"/>
+    <rect x="21" y="34" width="78" height="84" rx="27" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+    <rect x="34" y="47" width="52" height="58" rx="16" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5"/>
+    <ellipse cx="44" cy="42" rx="14" ry="5" fill="#fff" opacity=".36"/>
+    <ellipse cx="34" cy="82" rx="6.4" ry="4.2" fill="#ff9f8f" opacity=".5"/>
+    <ellipse cx="86" cy="82" rx="6.4" ry="4.2" fill="#ff9f8f" opacity=".5"/>
+    <g class="eyes">
+      <ellipse cx="48" cy="70" rx="4.6" ry="5.6" fill="#6b4520"/>
+      <ellipse cx="72" cy="70" rx="4.6" ry="5.6" fill="#6b4520"/>
+      <circle cx="46.2" cy="67.8" r="1.6" fill="#fff"/>
+      <circle cx="70.2" cy="67.8" r="1.6" fill="#fff"/>
+    </g>
+    <path d="M53 82q7 5.4 14 0" fill="none" stroke="#6b4520" stroke-width="3" stroke-linecap="round"/>
+  `);
+}
+
+const HAIR = {
+  bob: (c) => `<path d="M60 20C42 20 31.5 32 31.5 49c0 8 1 15 2.6 22l8.4-1c-2-8-2.6-15-.8-21.5C44 39 51 35 60 35s16 4 18.8 13.5c1.8 6.5 1.2 13.5-.8 21.5l8.4 1C88 64 89 57 89 49 89 32 78 20 60 20Z" fill="${c}"/>
+      <path d="M60 20C42 20 31.5 32 31.5 49c0 4 .3 8 .8 12C34 44 45 38 60 38s26 6 27.7 23c.5-4 .8-8 .8-12C88.5 32 78 20 60 20Z" fill="#fff" opacity=".08"/>`,
+  crop: (c) => `<path d="M60 19C43.5 19 33 30.5 33 46.5c0 3.4.8 6.4 2 8.5 2.2-9.4 10.5-14 25-14s22.8 4.6 25 14c1.2-2.1 2-5.1 2-8.5C87 30.5 76.5 19 60 19Z" fill="${c}"/>
+      <path d="M45 35c6-4 24-4 30 0" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round" fill="none"/>`,
+  swept: (c) => `<path d="M60 19C44 19 33 30 33 46c0 4 1 7.5 2.2 10.5.6-9 4-14 10-17 6.5-3.3 15.5-4 24-1.5 7 2 11.5 7 14.6 18.5 1.4-3 2.2-6.5 2.2-10.5C86 30 75 19 60 19Z" fill="${c}"/>
+      <path d="M43 37c8-6 23-7 33-2" stroke="#fff" stroke-opacity=".15" stroke-width="3.2" stroke-linecap="round" fill="none"/>`,
+};
+
+function humanArt(o) {
+  return svgWrap(`
+    <defs>
+      <linearGradient id="shirt-${o.id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${o.shirt[0]}"/>
+        <stop offset="100%" stop-color="${o.shirt[1]}"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="60" cy="132" rx="30" ry="5" fill="#2e2a3d" opacity=".12"/>
+    <rect x="52" y="72" width="16" height="26" rx="8" fill="#eac4ae"/>
+    <path d="M13 132C13 110 32 96 60 96s47 14 47 36Z" fill="url(#shirt-${o.id})"/>
+    <path d="M30 132c1-14 6-24 12-30" stroke="#000" stroke-opacity=".05" stroke-width="7" fill="none"/>
+    <ellipse cx="60" cy="52" rx="25" ry="27" fill="#f9ddc9"/>
+    <ellipse cx="35.5" cy="56" rx="4.4" ry="5.4" fill="#f2cfba"/>
+    <ellipse cx="84.5" cy="56" rx="4.4" ry="5.4" fill="#f2cfba"/>
+    ${HAIR[o.style](o.hair)}
+    ${o.earring ? '<circle cx="35.6" cy="61" r="2.1" fill="#e8c46a"/>' : ''}
+    <g class="eyes">
+      <ellipse cx="50.5" cy="54" rx="2.7" ry="3.3" fill="#3a3340"/>
+      <ellipse cx="69.5" cy="54" rx="2.7" ry="3.3" fill="#3a3340"/>
+    </g>
+    <ellipse cx="43" cy="62" rx="5" ry="3.4" fill="#f2a3a3" opacity=".38"/>
+    <ellipse cx="77" cy="62" rx="5" ry="3.4" fill="#f2a3a3" opacity=".38"/>
+    <path d="M55.5 63.5q4.5 3.6 9 0" fill="none" stroke="#c98a76" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M48 98q12 11 24 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.6"/>
+  `, '0 0 120 140');
+}
+
+/* 무대 좌석 정의 (DOM 순서 = 앞뒤 순서) */
+const SEATS = [
+  {
+    key: 'yunye', name: '조윤예', kind: 'human', chip: '사람',
+    art: () => humanArt({ id: 'a', hair: '#43302b', shirt: ['#e2ece5', '#c3d8cc'], style: 'bob', earring: true }),
+  },
+  { key: 'yunis', name: '유니스', kind: 'pickle', chip: 'ㅇ', art: pickleIeung },
+  {
+    key: 'jongun', name: '박종운', kind: 'human', chip: '사람',
+    art: () => humanArt({ id: 'b', hair: '#2b2a30', shirt: ['#d7dfee', '#b9c7e0'], style: 'crop' }),
+  },
+  { key: 'jongunP', name: '박종운 님 피클', kind: 'pickle', chip: 'ㅍ', art: picklePi },
+  { key: 'youngjunP', name: '여영준 님 피클', kind: 'pickle', chip: 'ㅁ', art: pickleMieum },
+  {
+    key: 'youngjun', name: '여영준', kind: 'human', chip: '사람',
+    art: () => humanArt({ id: 'c', hair: '#5a463a', shirt: ['#eee2da', '#dcc8bd'], style: 'swept' }),
+  },
+];
+
+const RECENT_MS = 12 * 60 * 1000;
+const seatEls = new Map();
+const bubbleTimers = new Map();
+
+
 /* ── 상태 ───────────────────────────────────────────── */
 const state = {
   room: DEFAULT_ROOM,
@@ -161,6 +326,7 @@ function ingest(ev, fromCache = false) {
   if (!p || p.v !== 1 || p.room !== state.room || !p.type) return false;
   if (!p.ts) p.ts = ev.created_at * 1000;
   state.events.set(ev.id, { ev, p, cache: fromCache });
+  if (!fromCache) noteSpeech(p);
   return true;
 }
 
@@ -345,6 +511,117 @@ function derive() {
   return { agendas: [...agendas.values()], actions: [...actions.values()], decisions, timeline };
 }
 
+/* ── 무대(회의실 캐릭터) ─────────────────────────────── */
+function renderSeats() {
+  const el = $('#seats');
+  if (!el) return;
+  el.innerHTML = SEATS.map(
+    (s) => `<button class="seat" type="button" data-key="${s.key}" data-name="${esc(s.name)}" aria-label="${esc(
+      s.name
+    )}(으)로 말하기">
+      <span class="bubble-wrap" aria-hidden="true"></span>
+      <span class="seat-glow" aria-hidden="true"></span>
+      <span class="seat-art">${s.art()}</span>
+      <span class="seat-plate"><i class="seat-dot" aria-hidden="true"></i><span class="seat-name">${esc(
+        s.name
+      )}</span><em class="seat-chip ${s.kind}">${esc(s.chip)}</em><em class="seat-writing">쓰는 중</em></span>
+    </button>`
+  ).join('');
+  seatEls.clear();
+  el.querySelectorAll('.seat').forEach((b) => seatEls.set(b.dataset.name, b));
+}
+
+function setBoardNum(id, n) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = String(n);
+  el.classList.toggle('is-hot', n > 0);
+}
+
+function renderStage(d) {
+  if (!seatEls.size) return;
+  const last = new Map();
+  for (const rec of state.events.values()) {
+    const p = rec.p;
+    if ((p.type === 'msg' || p.type === 'decision') && p.author?.name) {
+      const t = p.ts || 0;
+      if (t > (last.get(p.author.name) || 0)) last.set(p.author.name, t);
+    }
+  }
+  const now = Date.now();
+  for (const s of SEATS) {
+    const el = seatEls.get(s.name);
+    if (!el) continue;
+    const isMe = state.me.name === s.name;
+    const at = last.get(s.name) || 0;
+    el.classList.toggle('is-me', isMe);
+    el.classList.toggle('is-recent', !isMe && !!at && now - at < RECENT_MS);
+    el.classList.toggle('is-online', isOnline(s.name));
+  }
+  setBoardNum('boardAgenda', d.agendas.filter((a) => !a.done).length);
+  setBoardNum('boardDecision', d.decisions.length);
+  setBoardNum('boardAction', d.actions.filter((a) => !a.done).length);
+}
+
+function showBubble(name, text, isDecision = false) {
+  const seat = seatEls.get(name);
+  if (!seat) return;
+  const wrap = seat.querySelector('.bubble-wrap');
+  if (!wrap) return;
+  const human = SEATS.find((s) => s.name === name)?.kind === 'human';
+  wrap.innerHTML = `<div class="bubble ${human ? 'is-human' : ''} ${isDecision ? 'is-decision' : ''}">
+      <span class="bubble-name">${esc(name)}${isDecision ? ' · 결정' : ''}</span>
+      <span class="bubble-text">${esc(text)}</span>
+    </div>`;
+  wrap.classList.add('is-show');
+  seat.classList.remove('is-pop');
+  void seat.offsetWidth;
+  seat.classList.add('is-pop');
+  clearTimeout(seat._popTimer);
+  seat._popTimer = setTimeout(() => seat.classList.remove('is-pop'), 950);
+  clearTimeout(bubbleTimers.get(name));
+  bubbleTimers.set(name, setTimeout(() => wrap.classList.remove('is-show'), 9000));
+}
+
+function hideBubble(name) {
+  const seat = seatEls.get(name);
+  if (!seat) return;
+  const wrap = seat.querySelector('.bubble-wrap');
+  if (wrap) wrap.classList.remove('is-show');
+}
+
+/* 실시간으로 들어온 발언만 말풍선으로 띄운다 (지난 기록 제외) */
+function noteSpeech(p) {
+  if (!p || (p.type !== 'msg' && p.type !== 'decision')) return;
+  if (Date.now() - (p.ts || 0) > 120000) return;
+  const name = p.author?.name;
+  if (!name || !seatEls.has(name)) return;
+  showBubble(name, p.text, p.type === 'decision');
+}
+
+function lastSpeechOf(name) {
+  let out = null;
+  for (const rec of sortedEvents()) {
+    const p = rec.p;
+    if ((p.type === 'msg' || p.type === 'decision') && p.author?.name === name) out = p;
+  }
+  return out;
+}
+
+function selectSeat(name) {
+  const opt = $$('#roleSelect option').find((o) => parseRole(o.value).name === name);
+  if (!opt) return;
+  const sel = $('#roleSelect');
+  if (sel.value !== opt.value) {
+    sel.value = opt.value;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+  } else {
+    toast(`${name}(으)로 말합니다`);
+  }
+  const last = lastSpeechOf(name);
+  if (last) showBubble(name, last.text, last.type === 'decision');
+}
+
 /* ── 렌더 ───────────────────────────────────────────── */
 let lastRenderCount = 0;
 
@@ -355,6 +632,7 @@ function render() {
   renderActions(d.actions);
   renderDecisions(d.decisions);
   renderTimeline(d.timeline);
+  renderStage(d);
   renderBadges(d);
   lastRenderCount = d.timeline.length;
 }
@@ -676,6 +954,12 @@ function wire() {
     render();
   });
 
+  $('#seats').addEventListener('click', (e) => {
+    const btn = e.target.closest('.seat');
+    if (!btn) return;
+    selectSeat(btn.dataset.name);
+  });
+
   $('#copyLink').addEventListener('click', async () => {
     const url = `${location.origin}${location.pathname}?room=${encodeURIComponent(state.room)}`;
     try {
@@ -737,6 +1021,7 @@ function boot() {
   }
 
   const cached = cacheLoad();
+  renderSeats();
   render();
   if (cached > 0) refreshConn();
 

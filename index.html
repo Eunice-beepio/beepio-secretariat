@@ -33,7 +33,7 @@
       </button>
       <button class="btn btn-ghost" id="copyLink" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M10 13a5 5 0 0 0 7.07 0l1.9-1.9a5 5 0 0 0-7.07-7.07L10.7 5.3"/><path d="M14 11a5 5 0 0 0-7.07 0l-1.9 1.9a5 5 0 0 0 7.07 7.07l1.2-1.2"/>
+          <path d="M10 13a5 5 0 0 0 7.07 0l1.9-1.9a5 5 0 0 0-7.07-7.07L10.7 5.3" /><path d="M14 11a5 5 0 0 0-7.07 0l-1.9 1.9a5 5 0 0 0 7.07 7.07l1.2-1.2" />
         </svg>
         <span>회의실 링크 복사</span>
       </button>
@@ -44,18 +44,99 @@
     </div>
   </header>
 
+  <!-- ── 캐릭터 회의실 무대 ───────────────────────────── -->
+  <section class="room" aria-label="합동 비서실 회의실 무대">
+    <div class="stage" id="stage">
+      <div class="s-wall" aria-hidden="true">
+        <div class="s-rail"></div>
+        <div class="s-window">
+          <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d8ecff" /><stop offset="1" stop-color="#f6fcff" />
+              </linearGradient>
+            </defs>
+            <rect width="200" height="150" fill="url(#skyG)" />
+            <circle cx="152" cy="36" r="25" fill="#fff4c8" opacity=".45" />
+            <circle cx="152" cy="36" r="15" fill="#fff8dd" />
+            <ellipse cx="56" cy="46" rx="24" ry="9" fill="#fff" opacity=".92" />
+            <ellipse cx="74" cy="41" rx="16" ry="8" fill="#fff" opacity=".92" />
+            <ellipse cx="118" cy="62" rx="15" ry="6" fill="#fff" opacity=".7" />
+            <path d="M0 104 q26-16 52-5 t58 3 42-9 48 6 v51 H0Z" fill="#cfe4d0" />
+            <path d="M0 122 q40-12 86-2 t114 0 v30 H0Z" fill="#bcd9c2" opacity=".8" />
+          </svg>
+          <div class="s-mullion-v"></div>
+          <div class="s-mullion-h"></div>
+          <div class="s-sill"></div>
+        </div>
+
+        <div class="s-clock"><span></span><i></i></div>
+
+        <div class="s-board" id="board">
+          <span class="s-board-tape t1"></span>
+          <span class="s-board-tape t2"></span>
+          <div class="s-board-head">오늘의 회의</div>
+          <div class="s-board-row"><span>안건</span><b id="boardAgenda">0</b></div>
+          <div class="s-board-row"><span>결정</span><b id="boardDecision">0</b></div>
+          <div class="s-board-row s-board-row-3"><span>할 일</span><b id="boardAction">0</b></div>
+          <div class="s-board-underline" aria-hidden="true"></div>
+        </div>
+
+        <div class="s-pic" aria-hidden="true">
+          <svg viewBox="0 0 60 70">
+            <rect x="0" y="0" width="60" height="70" rx="4" fill="#fff" />
+            <rect x="5" y="5" width="50" height="60" rx="2" fill="#f2ece2" />
+            <circle cx="30" cy="26" r="9" fill="#e7bfa7" />
+            <path d="M12 60 q18-22 36 0" fill="#c9d8c6" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="s-floor" aria-hidden="true"></div>
+      <div class="s-rug" aria-hidden="true"></div>
+
+      <div class="s-plant" aria-hidden="true">
+        <svg viewBox="0 0 100 120">
+          <ellipse cx="50" cy="112" rx="26" ry="5" fill="#7a5f45" opacity=".18" />
+          <path d="M24 116 h52 l-6-34 H30Z" fill="#e3b79a" />
+          <path d="M24 116 h52 l-2-11 H26Z" fill="#d6a487" />
+          <path d="M50 84 V44" stroke="#5d8f63" stroke-width="3" />
+          <path d="M50 74 C36 74 24 62 24 46 C39 47 50 58 50 74Z" fill="#8dc79a" />
+          <path d="M50 66 C64 66 78 54 78 38 C62 40 50 51 50 66Z" fill="#7ab98a" />
+          <path d="M50 54 C40 50 34 38 36 26 C48 31 54 42 50 54Z" fill="#a2d6ad" />
+          <path d="M50 46 C60 40 66 30 64 20 C53 26 48 36 50 46Z" fill="#8dc79a" />
+        </svg>
+      </div>
+
+      <div class="s-lamp" aria-hidden="true"><i class="s-lamp-cord"></i><i class="s-lamp-shade"></i><i class="s-lamp-glow"></i></div>
+
+      <div class="s-table" aria-hidden="true">
+        <div class="s-table-top">
+          <span class="ti ti-laptop"><i></i></span>
+          <span class="ti ti-paper p1"></span>
+          <span class="ti ti-paper p2"></span>
+          <span class="ti ti-mug"><i></i></span>
+          <span class="ti ti-pot"><i></i></span>
+          <span class="ti ti-folder"></span>
+          <span class="ti ti-pencil"></span>
+        </div>
+      </div>
+
+      <div class="seats" id="seats"></div>
+      <div class="s-vignette" aria-hidden="true"></div>
+    </div>
+
+    <p class="stage-hint">
+      <span class="stage-hint-dot" aria-hidden="true"></span>
+      <span>캐릭터를 누르면 그 이름으로 말할 수 있어요</span>
+      <span class="stage-hint-sep">·</span>
+      <span>새 발언이 오면 머리 위에 말풍선이 뜹니다</span>
+    </p>
+  </section>
+
   <main class="layout">
 
     <aside class="col col-left">
-      <section class="card">
-        <div class="card-head">
-          <h2>참여자</h2>
-          <span class="pill" id="onlinePill">—</span>
-        </div>
-        <ul class="people" id="peopleList"></ul>
-        <p class="card-note">회의실 코드를 아는 사람은 누구나 들어올 수 있고, 이름·역할은 입력바에서 고릅니다.</p>
-      </section>
-
       <section class="card">
         <div class="card-head">
           <h2>안건</h2>
@@ -67,6 +148,15 @@
           <input id="agendaInput" type="text" maxlength="140" placeholder="안건 추가 (예: 12월 광고 예산 확정)" aria-label="안건 입력" />
           <button class="btn btn-add" type="submit" aria-label="안건 추가">추가</button>
         </form>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>참여자</h2>
+          <span class="pill" id="onlinePill">—</span>
+        </div>
+        <ul class="people" id="peopleList"></ul>
+        <p class="card-note">회의실 코드를 아는 사람은 누구나 들어올 수 있고, 이름·역할은 입력바에서 고릅니다.</p>
       </section>
     </aside>
 
@@ -86,7 +176,7 @@
         <div class="timeline-empty" id="timelineEmpty">
           <div class="empty-illustration" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-              <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>
+              <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
             </svg>
           </div>
           <p>아직 대화가 없습니다. 첫 메시지를 남겨 보세요.</p>
@@ -104,8 +194,8 @@
                 </optgroup>
                 <optgroup label="피클">
                   <option value="pickle|유니스|조윤예 님 피클">유니스 (조윤예 님 피클)</option>
-                  <option value="pickle|박종운 님 피클|">박종운 님 피클</option>
-                  <option value="pickle|여영준 님 피클|">여영준 님 피클</option>
+                  <option value="pickle|박종운 님 피클|박종운 님 보좌">박종운 님 피클</option>
+                  <option value="pickle|여영준 님 피클|여영준 님 보좌">여영준 님 피클</option>
                 </optgroup>
                 <optgroup label="게스트">
                   <option value="guest|게스트|">게스트</option>
@@ -113,7 +203,7 @@
               </select>
             </label>
             <button class="toggle-decision" id="decisionToggle" type="button" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg>
               결정으로 남기기
             </button>
           </div>
@@ -121,7 +211,7 @@
             <textarea id="msgInput" rows="1" placeholder="메시지를 입력하세요 · Enter 전송 / Shift+Enter 줄바꿈" aria-label="메시지 입력"></textarea>
             <button class="btn btn-primary" id="sendBtn" type="submit" aria-label="보내기">
               <span>보내기</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 12 14-7-7 14-2-5-5-2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 12 14-7-7 14-2-5-5-2Z" /></svg>
             </button>
           </form>
         </div>
