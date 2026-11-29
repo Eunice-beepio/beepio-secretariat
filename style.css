@@ -1284,49 +1284,63 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 @media (max-width: 700px) {
   .room { margin-bottom: 12px; }
-  .stage { height: clamp(350px, 112vw, 440px); border-radius: 18px; }
+  .stage { height: clamp(300px, 88vw, 350px); border-radius: 18px; }
+  .s-wall { bottom: 42%; }
+  .s-floor { height: 42%; }
   .s-window, .s-clock, .s-pic, .s-lamp { display: none; }
-  .s-plant { width: 9.5%; left: -3%; bottom: 29%; }
-  .s-rug { width: 92%; height: 26%; bottom: 1%; }
-  .s-table { width: 86%; height: 20%; bottom: 10%; }
+  .s-rail { height: 16px; }
+  .s-plant { width: 9%; left: -3%; bottom: 30%; }
+  .s-rug { width: 94%; height: 22%; bottom: 5%; }
+  .s-table { width: 80%; height: 16%; bottom: 19%; }
+  .s-table::after { bottom: -9%; height: 30%; }
   .s-board {
-    left: 4%; right: auto; top: 4%;
-    width: 47%;
-    padding: 6px 8px 7px;
+    left: 3.5%; right: auto; top: 3.5%;
+    width: 44%;
+    padding: 5px 7px 6px;
     border-width: 4px;
     transform: rotate(-1deg);
   }
-  .s-board-head { font-size: 8.5px; margin-bottom: 3px; }
-  .s-board-row { font-size: 10px; padding: 2px 0 3px; }
-  .s-board-row b { font-size: 14px; }
+  .s-board-head { font-size: 8px; margin-bottom: 2px; }
+  .s-board-row { font-size: 9.5px; padding: 1px 0 2px; }
+  .s-board-row b { font-size: 13px; }
   .s-board-row-3 { display: none; }
-  .s-board-tape { width: 20px; height: 9px; }
-  .ti-laptop { width: 40px; height: 15px; left: 18%; }
-  .ti-paper { width: 26px; height: 19px; }
-  .ti-mug { width: 13px; height: 13px; left: 58%; }
-  .ti-pot { width: 15px; height: 17px; left: 73%; }
+  .s-board-tape { width: 18px; height: 8px; }
+  .s-board-underline { left: 7px; right: 7px; bottom: 3px; }
+  .ti-laptop { width: 34px; height: 13px; left: 16%; top: 34%; }
+  .ti-paper { width: 22px; height: 16px; }
+  .ti-paper.p1 { left: 44%; top: 30%; }
+  .ti-paper.p2 { left: 47%; top: 26%; }
+  .ti-mug { width: 12px; height: 12px; left: 62%; top: 52%; }
+  .ti-pot { width: 14px; height: 15px; left: 76%; top: 38%; }
   .ti-folder, .ti-pencil { display: none; }
 
-  .seat[data-key="yunye"]     { --l: 14%; --b: 33%; --w: 70px; }
-  .seat[data-key="yunis"]     { --l: 38%; --b: 33.5%; --w: 76px; }
-  .seat[data-key="jongun"]    { --l: 62%; --b: 33.5%; --w: 70px; }
-  .seat[data-key="youngjun"]  { --l: 86%; --b: 33%; --w: 70px; }
-  .seat[data-key="jongunP"]   { --l: 7%;  --b: 17%; --w: 76px; }
-  .seat[data-key="youngjunP"] { --l: 93%; --b: 17%; --w: 76px; }
+  .seat[data-key="yunye"]     { --l: 13%;  --b: 39%;   --w: 68px; }
+  .seat[data-key="yunis"]     { --l: 38%;  --b: 39.5%; --w: 72px; }
+  .seat[data-key="jongun"]    { --l: 62%;  --b: 39.5%; --w: 68px; }
+  .seat[data-key="youngjun"]  { --l: 87%;  --b: 39%;   --w: 68px; }
+  .seat[data-key="jongunP"]   { --l: 10%;  --b: 16%;   --w: 74px; }
+  .seat[data-key="youngjunP"] { --l: 90%;  --b: 16%;   --w: 74px; }
 
-  .bubble-wrap { width: 146px; bottom: calc(100% - 2px); }
+  .bubble-wrap { width: 144px; bottom: calc(100% - 2px); }
   .bubble { padding: 6px 9px 7px; border-radius: 12px; }
   .bubble-text { font-size: 11.5px; -webkit-line-clamp: 3; }
   .bubble-name { font-size: 9px; }
-  .seat[data-key="jongunP"] .bubble-wrap { left: -4px; transform: none; }
-  .seat[data-key="jongunP"] .bubble::after { left: 28px; }
-  .seat[data-key="youngjunP"] .bubble-wrap { left: auto; right: -4px; transform: none; }
-  .seat[data-key="youngjunP"] .bubble::after { left: auto; right: 24px; }
+  .seat[data-key="yunye"] .bubble-wrap,
+  .seat[data-key="jongunP"] .bubble-wrap { left: -6px; transform: none; }
+  .seat[data-key="yunye"] .bubble::after,
+  .seat[data-key="jongunP"] .bubble::after { left: 30px; }
+  .seat[data-key="youngjun"] .bubble-wrap,
+  .seat[data-key="youngjunP"] .bubble-wrap { left: auto; right: -6px; transform: none; }
+  .seat[data-key="youngjun"] .bubble::after,
+  .seat[data-key="youngjunP"] .bubble::after { left: auto; right: 26px; }
 
-  .seat-plate { font-size: 9.5px; padding: 1px 7px 1px 5px; gap: 4px; }
-  .seat-name { max-width: 68px; }
-  .seat-chip { font-size: 8px; }
+  .seat-plate { font-size: 9px; padding: 1px 6px 1px 4px; gap: 3px; }
+  .seat-name { max-width: 52px; }
+  .seat-chip { font-size: 7.5px; line-height: 12px; }
+  .seat[data-key="jongunP"] .seat-plate { left: 0; transform: none; }
+  .seat[data-key="youngjunP"] .seat-plate { left: auto; right: 0; transform: none; }
   .stage-hint { font-size: 10.5px; gap: 5px; margin-top: 7px; }
+  .stage-hint-sep, .stage-hint span:last-child { display: none; }
 }
 
 @media (max-width: 520px) {
