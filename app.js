@@ -223,8 +223,8 @@ const SEATS = [
     key: 'youngjun', name: '여영준', kind: 'human', chip: '사람',
     art: () => humanArt({ id: 'c', hair: '#5a463a', shirt: ['#eee2da', '#dcc8bd'], style: 'swept' }),
   },
-  { key: 'jongunP', name: '박종운 님 피클', kind: 'pickle', chip: 'ㅍ', art: picklePi },
-  { key: 'youngjunP', name: '여영준 님 피클', kind: 'pickle', chip: 'ㅁ', art: pickleMieum },
+  { key: 'jongunP', name: '박종운 님 피클', short: '박종운', kind: 'pickle', chip: 'ㅍ', art: picklePi },
+  { key: 'youngjunP', name: '여영준 님 피클', short: '여영준', kind: 'pickle', chip: 'ㅁ', art: pickleMieum },
 ];
 
 const RECENT_MS = 12 * 60 * 1000;
@@ -522,8 +522,8 @@ function renderSeats() {
       <span class="bubble-wrap" aria-hidden="true"></span>
       <span class="seat-glow" aria-hidden="true"></span>
       <span class="seat-art">${s.art()}</span>
-      <span class="seat-plate"><i class="seat-dot" aria-hidden="true"></i><span class="seat-name">${esc(
-        s.name
+      <span class="seat-plate"><i class="seat-dot" aria-hidden="true"></i><span class="seat-name">${esc(s.name)}</span><span class="seat-name-short">${esc(
+        s.short || s.name
       )}</span><em class="seat-chip ${s.kind}">${esc(s.chip)}</em><em class="seat-writing">쓰는 중</em></span>
     </button>`
   ).join('');
