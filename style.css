@@ -772,7 +772,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .timeline { max-height: none; padding: 4px 12px 6px; overflow: visible; }
   .timeline-head { padding: 0 12px; }
   .card { border-radius: 16px; }
-  .composer { padding: 10px 12px 12px; }
+  .composer { padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
   .composer-top { flex-wrap: nowrap; gap: 8px; }
   .role-picker { flex: 1 1 auto; min-width: 0; }
   .role-picker-label { display: none; }

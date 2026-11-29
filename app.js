@@ -732,6 +732,10 @@ function boot() {
   loadMe();
   wire();
 
+  if (window.matchMedia('(max-width: 900px)').matches) {
+    $('#msgInput').placeholder = '메시지를 입력하세요';
+  }
+
   const cached = cacheLoad();
   render();
   if (cached > 0) refreshConn();
