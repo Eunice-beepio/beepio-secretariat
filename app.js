@@ -580,7 +580,7 @@ function showBubble(name, text, isDecision = false) {
   clearTimeout(seat._popTimer);
   seat._popTimer = setTimeout(() => seat.classList.remove('is-pop'), 950);
   clearTimeout(bubbleTimers.get(name));
-  bubbleTimers.set(name, setTimeout(() => wrap.classList.remove('is-show'), 9000));
+  bubbleTimers.set(name, setTimeout(() => wrap.classList.remove('is-show'), 12000));
 }
 
 function hideBubble(name) {

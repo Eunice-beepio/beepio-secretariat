@@ -1098,8 +1098,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 }
 .seat.is-me .seat-glow { opacity: .85; }
 
-.seat.is-me .seat-art { filter: drop-shadow(0 0 7px rgba(122, 83, 245, .55)); }
-.seat.is-recent .seat-art { filter: drop-shadow(0 0 5px rgba(255, 186, 92, .5)); }
+.seat.is-me .seat-art { filter: drop-shadow(0 0 6px rgba(122, 83, 245, .42)); }
+.seat.is-recent .seat-art { filter: drop-shadow(0 0 5px rgba(255, 186, 92, .45)); }
 
 .seat.is-pop { animation: seatHop .9s cubic-bezier(.3, 1.35, .45, 1); }
 @keyframes seatHop {
