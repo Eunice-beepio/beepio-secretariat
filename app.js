@@ -5,7 +5,7 @@ import { generateSecretKey, getPublicKey, finalizeEvent, SimplePool } from './ve
 const KIND_ROOM = 30078;          // NIP-78 애플리케이션 데이터 (이벤트마다 고유 d 태그)
 const KIND_PRESENCE = 20001;      // 휘발성 접속 알림
 const CLIENT = 'beepio-secretariat';
-const DEFAULT_ROOM = 'beepio-secretariat-20261129';
+const DEFAULT_ROOM = 'beepio-secretariat';
 const RELAYS = [
   'wss://relay.damus.io',
   'wss://nos.lol',
@@ -167,6 +167,7 @@ function ingest(ev, fromCache = false) {
 /* ── Nostr 연결 ──────────────────────────────────────── */
 const pool = new SimplePool({ enablePing: true, enableReconnect: true, maxWaitForConnection: 9000 });
 let sub = null;
+let bootAt = Date.now();
 
 function startNetwork() {
   const since = Math.floor(Date.now() / 1000) - 60 * 60 * 24 * 60; // 60일
@@ -199,6 +200,9 @@ function startNetwork() {
 
   refreshConn();
   setInterval(refreshConn, 2500);
+
+  // 진단용 (콘솔에서 __bs.pool.relays 상태 확인)
+  window.__bs = { pool, state, RELAYS };
 }
 
 async function publishEvent(payload, { silent = false } = {}) {
@@ -253,6 +257,8 @@ function startPresence() {
 }
 
 /* ── 상태 표시 ───────────────────────────────────────── */
+let everConnected = false;
+
 function refreshConn() {
   try {
     state.conn = pool.listConnectionStatus();
@@ -261,19 +267,24 @@ function refreshConn() {
   }
   const total = RELAYS.length;
   const on = RELAYS.filter((r) => state.conn.get(r) === true).length;
+  if (on > 0) everConnected = true;
   const badge = $('#liveBadge');
   const text = $('#liveText');
+
   if (on > 0) {
     badge.dataset.state = 'live';
     text.textContent = `Live · ${on}/${total} 릴레이`;
+  } else if (everConnected || state.events.size > 0) {
+    badge.dataset.state = 'connecting';
+    text.textContent = '재연결 중…';
   } else {
-    const anyKnown = [...state.conn.values()].some((v) => v === true);
-    badge.dataset.state = anyKnown ? 'connecting' : 'connecting';
+    badge.dataset.state = 'connecting';
     text.textContent = '연결 중…';
   }
-  if (on === 0 && state.events.size > 0) {
+
+  if (on === 0 && !everConnected && state.events.size === 0 && Date.now() - bootAt > 15000) {
     badge.dataset.state = 'offline';
-    text.textContent = '오프라인 · 캐시 표시';
+    text.textContent = '오프라인 · 로컬 저장';
   }
 }
 
