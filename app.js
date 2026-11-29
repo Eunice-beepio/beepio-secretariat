@@ -610,17 +610,18 @@ function wire() {
   const form = $('#msgForm');
   const input = $('#msgInput');
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     const text = input.value;
     if (!text.trim()) return;
+    const asDecision = state.decisionMode;
     input.value = '';
     autosize(input);
-    await sendMessage(text, state.decisionMode);
-    if (state.decisionMode) {
+    if (asDecision) {
       state.decisionMode = false;
       $('#decisionToggle').setAttribute('aria-pressed', 'false');
     }
+    sendMessage(text, asDecision);
     input.focus();
   });
 
