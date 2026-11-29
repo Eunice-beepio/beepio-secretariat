@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>모바일 화면 미리보기 · 비피오 합동 비서실</title>
+<style>
+  :root { color-scheme: light; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    gap: 14px;
+    padding: 28px 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: radial-gradient(900px 420px at 20% 0%, #e9edfc 0%, transparent 60%), #f2f4f9;
+    color: #3c4256;
+  }
+  .head { text-align: center; }
+  .head h1 { margin: 0 0 4px; font-size: 15px; font-weight: 750; color: #14161f; }
+  .head p { margin: 0; font-size: 12.5px; color: #727a91; }
+  .phone {
+    width: 390px;
+    height: 844px;
+    padding: 10px;
+    border-radius: 46px;
+    background: #14161f;
+    box-shadow: 0 30px 70px -30px rgba(20, 22, 31, .55);
+  }
+  .screen { width: 100%; height: 100%; border: 0; border-radius: 37px; background: #fff; display: block; overflow: hidden; }
+  .links { display: flex; gap: 8px; font-size: 12px; }
+  .links a { color: #3b5bdb; text-decoration: none; padding: 6px 10px; border-radius: 8px; background: #fff; border: 1px solid #d8dbe8; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>모바일 화면 미리보기</h1>
+    <p>PC에서 아이폰 크기(390×844)로 회의실 화면을 확인합니다. 실제 휴대폰에서는 같은 주소를 그대로 열면 됩니다.</p>
+  </div>
+  <div class="phone"><iframe class="screen" id="screen" title="비피오 합동 비서실 모바일 화면"></iframe></div>
+  <div class="links">
+    <a href="./">PC 화면</a>
+    <a href="./?room=beepio-secretariat">회의실 열기</a>
+  </div>
+  <script>
+    const room = new URLSearchParams(location.search).get('room');
+    document.getElementById('screen').src = './' + (room ? '?room=' + encodeURIComponent(room) : '');
+  </script>
+</body>
+</html>

@@ -258,6 +258,7 @@ function startPresence() {
 
 /* ── 상태 표시 ───────────────────────────────────────── */
 let everConnected = false;
+const relayOn = (url) => state.conn.get(url) === true || state.conn.get(`${url}/`) === true;
 
 function refreshConn() {
   try {
@@ -266,7 +267,7 @@ function refreshConn() {
     state.conn = new Map();
   }
   const total = RELAYS.length;
-  const on = RELAYS.filter((r) => state.conn.get(r) === true).length;
+  const on = RELAYS.filter(relayOn).length;
   if (on > 0) everConnected = true;
   const badge = $('#liveBadge');
   const text = $('#liveText');
@@ -292,7 +293,7 @@ function renderRelayDialog() {
   refreshConn();
   const ul = $('#relayList');
   ul.innerHTML = RELAYS.map((r) => {
-    const on = state.conn.get(r) === true;
+    const on = relayOn(r);
     return `<li class="relay-row">
       <span class="relay-dot ${on ? 'on' : ''}"></span>
       <code>${esc(r)}</code>
