@@ -773,6 +773,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .timeline-head { padding: 0 12px; }
   .card { border-radius: 16px; }
   .composer { padding: 10px 12px 12px; }
+  .composer-top { flex-wrap: nowrap; gap: 8px; }
+  .role-picker { flex: 1 1 auto; min-width: 0; }
+  .role-picker-label { display: none; }
+  .role-picker select { width: 100%; max-width: 100%; }
+  .toggle-decision { flex: 0 0 auto; padding: 0 10px; font-size: 11.5px; }
   .composer-form textarea { font-size: 16px; } /* iOS 확대 방지 */
   .msg-text { font-size: 14px; }
   .col-left .people { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
