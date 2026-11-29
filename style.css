@@ -749,7 +749,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
 .stage {
   position: relative;
-  height: clamp(350px, 32.5vw, 470px);
+  height: clamp(340px, 31vw, 452px);
   border-radius: 22px;
   overflow: hidden;
   border: 1px solid #e8e1d6;
@@ -1236,12 +1236,12 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .stage-hint-sep { opacity: .55; }
 
 /* 좌석 배치 (데스크톱): 회의 테이블 뒤 4석 + 양 끝 2석 */
-.seat[data-key="yunye"]      { --l: 16%; --b: 35%;   --w: clamp(90px, 7.9vw, 116px); --d: 0s; }
-.seat[data-key="yunis"]      { --l: 38%; --b: 36%;   --w: clamp(96px, 8.4vw, 124px); --d: -.9s; }
-.seat[data-key="jongun"]     { --l: 62%; --b: 36%;   --w: clamp(90px, 7.9vw, 116px); --d: -1.8s; }
-.seat[data-key="youngjun"]   { --l: 84%; --b: 35%;   --w: clamp(90px, 7.9vw, 116px); --d: -2.7s; }
-.seat[data-key="jongunP"]    { --l: 6%;  --b: 20%;   --w: clamp(94px, 8.2vw, 120px); --d: -3.6s; }
-.seat[data-key="youngjunP"]  { --l: 94%; --b: 20%;   --w: clamp(94px, 8.2vw, 120px); --d: -4.5s; }
+.seat[data-key="yunye"]      { --l: 16%; --b: 35%;   --w: clamp(96px, 8.4vw, 124px); --d: 0s; }
+.seat[data-key="yunis"]      { --l: 38%; --b: 36%;   --w: clamp(100px, 8.9vw, 132px); --d: -.9s; }
+.seat[data-key="jongun"]     { --l: 62%; --b: 36%;   --w: clamp(96px, 8.4vw, 124px); --d: -1.8s; }
+.seat[data-key="youngjun"]   { --l: 84%; --b: 35%;   --w: clamp(96px, 8.4vw, 124px); --d: -2.7s; }
+.seat[data-key="jongunP"]    { --l: 6.5%; --b: 20%;  --w: clamp(100px, 8.7vw, 128px); --d: -3.6s; }
+.seat[data-key="youngjunP"]  { --l: 93.5%; --b: 20%; --w: clamp(100px, 8.7vw, 128px); --d: -4.5s; }
 
 /* ── 반응형 ───────────────────────────────────────── */
 @media (max-width: 1180px) {
