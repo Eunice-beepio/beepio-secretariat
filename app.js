@@ -90,7 +90,7 @@ function pickleIeung() {
     <path d="M60 27v-6" stroke="#8ecf9b" stroke-width="3.2" stroke-linecap="round"/>
     <circle cx="60" cy="70" r="43" fill="url(#pkI)"/>
     <circle cx="60" cy="70" r="43" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
-    <circle cx="60" cy="70" r="30" fill="none" stroke="#f8f3ff" stroke-opacity=".5" stroke-width="6"/>
+    <circle cx="60" cy="70" r="30" fill="none" stroke="#fbf7ff" stroke-opacity=".42" stroke-width="6"/>
     <ellipse cx="44" cy="45" rx="13" ry="7.5" fill="#fff" opacity=".42" transform="rotate(-28 44 45)"/>
     <ellipse cx="35" cy="82" rx="7" ry="4.4" fill="#ff9ec8" opacity=".5"/>
     <ellipse cx="85" cy="82" rx="7" ry="4.4" fill="#ff9ec8" opacity=".5"/>
@@ -142,9 +142,9 @@ function pickleMieum() {
   return svgWrap(`
     <defs>
       <linearGradient id="pkM" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffeacb"/>
-        <stop offset="56%" stop-color="#fccb92"/>
-        <stop offset="100%" stop-color="#f0b073"/>
+        <stop offset="0" stop-color="#ffeedc"/>
+        <stop offset="56%" stop-color="#ffd8b2"/>
+        <stop offset="100%" stop-color="#f6c094"/>
       </linearGradient>
     </defs>
     <ellipse cx="60" cy="126" rx="30" ry="5.5" fill="#7a4a1e" opacity=".16"/>
@@ -157,7 +157,7 @@ function pickleMieum() {
     <path d="M60 31v-6" stroke="#8ecf9b" stroke-width="3.2" stroke-linecap="round"/>
     <rect x="21" y="34" width="78" height="84" rx="27" fill="url(#pkM)"/>
     <rect x="21" y="34" width="78" height="84" rx="27" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
-    <rect x="34" y="47" width="52" height="58" rx="16" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5"/>
+    <rect x="34" y="47" width="52" height="58" rx="16" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="4"/>
     <ellipse cx="44" cy="42" rx="14" ry="5" fill="#fff" opacity=".36"/>
     <ellipse cx="34" cy="82" rx="6.4" ry="4.2" fill="#ff9f8f" opacity=".5"/>
     <ellipse cx="86" cy="82" rx="6.4" ry="4.2" fill="#ff9f8f" opacity=".5"/>
