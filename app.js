@@ -27,6 +27,14 @@ const DEFAULT_SHEETS = {
       seed: true,
       ts: 0,
     },
+    {
+      id: 'seed-daegu-popup-banksy-models',
+      title: 'BEEPIO 대구팝업 뱅크시 기종수정',
+      url: 'https://docs.google.com/spreadsheets/d/1U2xE7jKZOnahUl3XMpjMXz_lt6X8CSWQ2j89B_xwskc/edit?usp=drivesdk',
+      note: '대구팝업 뱅크시 기종 수정표 · 구글 드라이브 권한 필요',
+      seed: true,
+      ts: 0,
+    },
   ],
 };
 
